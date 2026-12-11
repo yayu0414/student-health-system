@@ -1,7 +1,11 @@
 ﻿(() => {
   'use strict';
 
-  const STORAGE_KEY = 'studentHealthManager.v1';
+  const SESSION_KEY = 'studentHealth.session.v1';
+  let currentUser = null;
+  try { currentUser = JSON.parse(localStorage.getItem(SESSION_KEY)); } catch { currentUser = null; }
+  if (!currentUser || !currentUser.username) { window.location.replace('auth.html'); return; }
+  const STORAGE_KEY = `studentHealthManager.v1.${currentUser.username}`;
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
@@ -45,25 +49,15 @@
   };
 
   const defaultData = () => ({
-    profile: { name: '林同学', gender: '女', age: 20, height: 165, weight: 53, goal: '规律作息，每周运动 3 次', allergies: '无', history: '无', familyHistory: '无', updatedAt: localISO() },
-    records: [
-      { id: uid(), date: shiftDate(-56), weight: 53.8, bmi: 19.8, systolic: 118, diastolic: 78, glucose: 5.1, heartRate: 76, sleep: 6.6, exercise: 20, note: '作息偏晚' },
-      { id: uid(), date: shiftDate(-42), weight: 53.7, bmi: 19.7, systolic: 116, diastolic: 76, glucose: 5.0, heartRate: 74, sleep: 6.8, exercise: 25, note: '' },
-      { id: uid(), date: shiftDate(-35), weight: 53.5, bmi: 19.7, systolic: 115, diastolic: 75, glucose: 4.9, heartRate: 73, sleep: 7.0, exercise: 30, note: '开始规律快走' },
-      { id: uid(), date: shiftDate(-28), weight: 53.4, bmi: 19.6, systolic: 114, diastolic: 75, glucose: 5.0, heartRate: 75, sleep: 7.2, exercise: 35, note: '' },
-      { id: uid(), date: shiftDate(-21), weight: 53.3, bmi: 19.6, systolic: 113, diastolic: 74, glucose: 4.8, heartRate: 72, sleep: 7.3, exercise: 30, note: '' },
-      { id: uid(), date: shiftDate(-14), weight: 53.2, bmi: 19.5, systolic: 112, diastolic: 73, glucose: 4.9, heartRate: 71, sleep: 7.5, exercise: 40, note: '睡眠改善' },
-      { id: uid(), date: shiftDate(-7), weight: 53.1, bmi: 19.5, systolic: 112, diastolic: 72, glucose: 4.8, heartRate: 72, sleep: 7.4, exercise: 35, note: '' },
-      { id: uid(), date: shiftDate(-2), weight: 53.0, bmi: 19.5, systolic: 112, diastolic: 72, glucose: 4.8, heartRate: 72, sleep: 7.6, exercise: 40, note: '本周状态稳定' }
-    ],
-    plans: [
-      { id: 'sleep', title: '23:30 前入睡', detail: '保证 7–9 小时睡眠', points: 10, done: true },
-      { id: 'walk', title: '快走或中等强度运动 30 分钟', detail: '可分两次完成', points: 10, done: true },
-      { id: 'water', title: '记录晚餐与饮水量', detail: '晚餐七分饱，饮水 1500–2000 ml', points: 5, done: false },
-      { id: 'stretch', title: '完成 5 分钟拉伸', detail: '久坐后活动肩颈和腰背', points: 5, done: false }
-    ],
+    profile: {
+      name: currentUser.displayName || currentUser.username,
+      gender: '', age: '', height: '', weight: '', goal: '', allergies: '', history: '', familyHistory: '',
+      updatedAt: localISO()
+    },
+    records: [],
+    plans: [],
     planDate: localISO(),
-    completedDates: [shiftDate(-2), shiftDate(-1)]
+    completedDates: []
   });
 
   const loadData = () => {
@@ -75,7 +69,7 @@
       parsed.completedDates = Array.isArray(parsed.completedDates) ? parsed.completedDates : [];
       return parsed;
     } catch (error) {
-      console.warn('读取本地数据失败，已恢复示例数据。', error);
+      console.warn('读取当前账号数据失败，已初始化空白档案。', error);
       return defaultData();
     }
   };
@@ -220,9 +214,22 @@
     $('#sidebarName').textContent = profile.name;
     $('#sidebarAvatar').textContent = profile.name.slice(0, 1);
     if (!latest || !evaluation) {
+      $('#dashboardScoreRing').style.setProperty('--score', 0);
       $('#dashboardScore').textContent = '--'; $('#dashboardGrade').textContent = '--';
-      $('#dashboardScoreTitle').textContent = '等待健康数据';
-      $('#dashboardScoreText').textContent = '录入一条健康记录后即可生成评估结论。';
+      $('#dashboardScoreTitle').textContent = '等待第一条健康记录';
+      $('#dashboardScoreText').textContent = '先完善健康档案并录入一条记录，系统会自动生成健康评估。';
+      $('#dashboardSummary').textContent = '完成健康档案后，录入第一条健康记录开始你的健康追踪。';
+      $('#latestRecordTag').textContent = '最近记录：暂无';
+      $('#riskTag').textContent = '风险等级：待评估';
+      ['metricBmi','metricBp','metricSleep','metricExercise'].forEach((id) => { $('#' + id).textContent = '--'; });
+      ['metricBmiState','metricBpState','metricSleepState','metricExerciseState'].forEach((id) => { $('#' + id).textContent = '暂无数据'; });
+      $('#dashboardPlanRing').style.setProperty('--progress', 0);
+      $('#dashboardPlanRing span').textContent = '0%';
+      $('#dashboardPlanCount').textContent = '0 / 0';
+      $('#dashboardTasks').innerHTML = '<div class="empty-state">录入数据后可生成健康计划。</div>';
+      $('#dashboardChart').innerHTML = '<div class="empty-state">录入健康记录后显示趋势图。</div>';
+      $('#dashboardChartNote').textContent = '至少录入一条健康记录后开始分析。';
+      $('#recentRecordsBody').innerHTML = '<tr><td colspan="8" class="empty-cell">暂无记录，请先新增健康指标。</td></tr>';
       return;
     }
     $('#dashboardScoreRing').style.setProperty('--score', evaluation.score);
@@ -629,13 +636,20 @@
   });
 
   $('#resetDemoBtn').addEventListener('click', () => {
-    openConfirm('恢复示例数据', '当前浏览器中的健康档案与记录将被示例数据替换，确定继续吗？', () => {
+    openConfirm('清空并重置数据', '当前账号的健康档案与全部记录将被清空，且无法恢复。确定继续吗？', () => {
       state = defaultData();
       saveData();
       renderAll();
       fillProfileForm();
       showPage('dashboard');
-      showToast('已恢复示例数据');
+      showToast('当前账号数据已重置');
+    });
+  });
+
+  $('#logoutBtn').addEventListener('click', () => {
+    openConfirm('退出登录', '退出后当前账号数据仍会保存在浏览器中，下次登录可继续使用。', () => {
+      localStorage.removeItem(SESSION_KEY);
+      window.location.replace('auth.html');
     });
   });
 

@@ -349,3 +349,11 @@ textarea { resize: vertical; min-height: 76px; }
 }
 
 
+
+.sidebar-account { margin-top: 14px; display: grid; gap: 7px; }
+.sidebar-account .sidebar-user { margin-top: 0; }
+.logout-btn { width: 100%; padding: 8px 10px; border: 1px solid rgba(255,255,255,.13); border-radius: 10px; color: rgba(255,255,255,.62); background: transparent; font-size: 10px; font-weight: 800; }
+.logout-btn:hover { color: #fff; background: rgba(255,255,255,.08); }
+
+.empty-state { padding: 34px 22px; border-radius: 13px; color: var(--muted); background: var(--bg); text-align: center; font-size: 12px; }
+.empty-cell { padding: 28px 12px; color: var(--muted); text-align: center; }

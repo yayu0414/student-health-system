@@ -28,13 +28,16 @@
       <div class="sidebar-tip">
         <span class="tip-kicker">健康参考工具</span>
         <p>评估结果仅用于个人健康管理参考，不构成医疗诊断。</p>
-        <a href="index.html">查看项目介绍 →</a>
+        <a href="index.html">返回网站首页 →</a>
       </div>
-      <button class="sidebar-user" type="button" data-go-page="profile" aria-label="编辑健康档案">
-        <span class="user-avatar" id="sidebarAvatar">林</span>
-        <span class="user-copy"><strong id="sidebarName">林同学</strong><small>查看并编辑档案</small></span>
-        <span aria-hidden="true">›</span>
-      </button>
+      <div class="sidebar-account">
+        <button class="sidebar-user" type="button" data-go-page="profile" aria-label="编辑健康档案">
+          <span class="user-avatar" id="sidebarAvatar">林</span>
+          <span class="user-copy"><strong id="sidebarName">林同学</strong><small>查看并编辑档案</small></span>
+          <span aria-hidden="true">›</span>
+        </button>
+        <button class="logout-btn" id="logoutBtn" type="button">退出登录</button>
+      </div>
     </aside>
 
     <div class="workspace">
@@ -122,7 +125,7 @@
               <article class="panel data-note">
                 <p class="card-kicker">LOCAL DATA / 本地数据</p><h3>数据保存在当前浏览器</h3>
                 <p>本原型使用 localStorage 保存健康档案与指标记录，刷新页面后数据仍会保留。</p>
-                <button class="danger-btn" id="resetDemoBtn" type="button">恢复示例数据</button>
+                <button class="danger-btn" id="resetDemoBtn" type="button">清空并重置数据</button>
               </article>
             </aside>
           </div>
@@ -143,7 +146,7 @@
                 <label class="field"><span>运动时长（分钟）</span><input id="recordExercise" name="exercise" type="number" min="0" max="300" required></label>
                 <label class="field full"><span>备注</span><textarea id="recordNote" name="note" rows="3" placeholder="可记录当天的作息、饮食或身体感受"></textarea></label>
                 <div class="bmi-preview full"><span>本次 BMI 预览</span><strong id="bmiPreview">--</strong><small id="bmiPreviewState">填写体重后自动计算</small></div>
-                <div class="form-actions full"><button class="primary-btn" type="submit">保存记录并重新评估</button><button class="secondary-btn" type="button" id="fillDemoRecordBtn">填入示例数据</button></div>
+                <div class="form-actions full"><button class="primary-btn" type="submit">保存记录并重新评估</button><button class="secondary-btn" type="button" id="fillDemoRecordBtn">填入测试数据</button></div>
               </form>
             </article>
             <aside class="entry-side">
@@ -232,3 +235,4 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
+
