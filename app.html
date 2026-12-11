@@ -1,0 +1,234 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="学生健康管理系统电脑端应用：健康档案、指标记录、趋势分析、规则评估、计划打卡与周期报告。">
+  <meta name="theme-color" content="#02375b">
+  <title>学生健康管理系统｜个人健康工作台</title>
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="系统模块导航">
+      <a class="app-brand" href="index.html" title="返回项目介绍页">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span><b>学生健康</b><small>HEALTH WORKSPACE</small></span>
+      </a>
+      <nav class="app-nav">
+        <button class="nav-item is-active" type="button" data-page="dashboard"><span class="nav-icon" aria-hidden="true">⌂</span><span>健康概览</span></button>
+        <button class="nav-item" type="button" data-page="profile"><span class="nav-icon" aria-hidden="true">▤</span><span>健康档案</span></button>
+        <button class="nav-item" type="button" data-page="entry"><span class="nav-icon" aria-hidden="true">＋</span><span>数据录入</span></button>
+        <button class="nav-item" type="button" data-page="trends"><span class="nav-icon" aria-hidden="true">↗</span><span>趋势分析</span></button>
+        <button class="nav-item" type="button" data-page="assessment"><span class="nav-icon" aria-hidden="true">✓</span><span>健康评估</span></button>
+        <button class="nav-item" type="button" data-page="plan"><span class="nav-icon" aria-hidden="true">☑</span><span>计划打卡</span></button>
+        <button class="nav-item" type="button" data-page="report"><span class="nav-icon" aria-hidden="true">▦</span><span>周期报告</span></button>
+      </nav>
+      <div class="sidebar-tip">
+        <span class="tip-kicker">健康参考工具</span>
+        <p>评估结果仅用于个人健康管理参考，不构成医疗诊断。</p>
+        <a href="index.html">查看项目介绍 →</a>
+      </div>
+      <button class="sidebar-user" type="button" data-go-page="profile" aria-label="编辑健康档案">
+        <span class="user-avatar" id="sidebarAvatar">林</span>
+        <span class="user-copy"><strong id="sidebarName">林同学</strong><small>查看并编辑档案</small></span>
+        <span aria-hidden="true">›</span>
+      </button>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="page-heading">
+          <p class="breadcrumb">学生健康管理系统 / <span id="pageBreadcrumb">健康概览</span></p>
+          <h1 id="pageTitle">健康概览</h1>
+          <p id="pageSubtitle">集中查看最新指标、趋势与本周健康行动。</p>
+        </div>
+        <div class="top-actions">
+          <div class="date-chip"><span id="todayDate">2026年12月11日</span><small id="todayWeekday">星期五</small></div>
+          <button class="primary-btn" id="quickAddBtn" type="button"><span>＋</span> 新增记录</button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="app-page is-active" id="page-dashboard">
+          <div class="dashboard-hero">
+            <div class="welcome-card">
+              <p class="card-kicker">TODAY / 今日健康</p>
+              <h2 id="dashboardGreeting">上午好，林同学</h2>
+              <p id="dashboardSummary">你的综合健康指数保持稳定，继续保持当前节奏。</p>
+              <div class="welcome-tags"><span id="latestRecordTag">最近记录：--</span><span id="riskTag">风险等级：--</span></div>
+            </div>
+            <article class="score-card" aria-label="综合健康评分">
+              <div class="score-ring" id="dashboardScoreRing"><div><strong id="dashboardScore">--</strong><span>健康指数</span></div></div>
+              <div class="score-copy"><span class="score-grade" id="dashboardGrade">--</span><h3 id="dashboardScoreTitle">等待健康数据</h3><p id="dashboardScoreText">录入一条健康记录后即可生成评估结论。</p></div>
+            </article>
+          </div>
+
+          <div class="metric-cards" id="dashboardMetrics">
+            <article class="metric-card"><span class="metric-icon bmi">BMI</span><div><small>身体质量指数</small><strong id="metricBmi">--</strong><span id="metricBmiState">暂无数据</span></div></article>
+            <article class="metric-card"><span class="metric-icon bp">BP</span><div><small>血压</small><strong id="metricBp">--</strong><span id="metricBpState">暂无数据</span></div></article>
+            <article class="metric-card"><span class="metric-icon sleep">眠</span><div><small>睡眠时长</small><strong id="metricSleep">--</strong><span id="metricSleepState">暂无数据</span></div></article>
+            <article class="metric-card"><span class="metric-icon sport">动</span><div><small>本周运动</small><strong id="metricExercise">--</strong><span id="metricExerciseState">暂无数据</span></div></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel trend-panel">
+              <div class="panel-head">
+                <div><p class="card-kicker">TREND / 趋势</p><h2>近 8 次健康记录</h2></div>
+                <div class="segmented" id="dashboardMetricSwitch"><button class="is-active" type="button" data-metric="bmi">BMI</button><button type="button" data-metric="heartRate">心率</button><button type="button" data-metric="sleep">睡眠</button></div>
+              </div>
+              <div class="chart-wrap" id="dashboardChart"></div>
+              <div class="chart-footnote" id="dashboardChartNote">选择指标查看变化趋势。</div>
+            </article>
+            <article class="panel plan-panel">
+              <div class="panel-head"><div><p class="card-kicker">ACTION / 行动</p><h2>本周计划</h2></div><button class="text-btn" type="button" data-go-page="plan">查看全部 →</button></div>
+              <div class="plan-progress-row"><div class="mini-ring" id="dashboardPlanRing"><span>0%</span></div><div><strong id="dashboardPlanCount">0 / 0</strong><p>今日任务完成情况</p></div></div>
+              <div class="compact-task-list" id="dashboardTasks"></div>
+            </article>
+          </div>
+
+          <article class="panel table-panel">
+            <div class="panel-head"><div><p class="card-kicker">RECENT / 最近</p><h2>健康记录</h2></div><button class="secondary-btn" type="button" data-go-page="entry">录入新记录</button></div>
+            <div class="table-wrap"><table><thead><tr><th>日期</th><th>BMI</th><th>血压</th><th>血糖</th><th>心率</th><th>睡眠</th><th>运动</th><th>状态</th></tr></thead><tbody id="recentRecordsBody"></tbody></table></div>
+          </article>
+        </section>
+
+        <section class="app-page" id="page-profile" hidden>
+          <div class="page-grid profile-grid">
+            <article class="panel form-panel">
+              <div class="panel-head"><div><p class="card-kicker">PROFILE / 档案</p><h2>个人健康档案</h2></div><span class="completion-badge" id="profileCompletion">完善度 0%</span></div>
+              <form id="profileForm" class="form-grid">
+                <label class="field"><span>姓名</span><input id="profileName" name="name" type="text" required></label>
+                <label class="field"><span>性别</span><select id="profileGender" name="gender"><option>女</option><option>男</option><option>其他</option></select></label>
+                <label class="field"><span>年龄</span><input id="profileAge" name="age" type="number" min="10" max="100" required></label>
+                <label class="field"><span>身高（cm）</span><input id="profileHeight" name="height" type="number" min="100" max="230" step="0.1" required></label>
+                <label class="field"><span>体重（kg）</span><input id="profileWeight" name="weight" type="number" min="20" max="200" step="0.1" required></label>
+                <label class="field"><span>健康目标</span><input id="profileGoal" name="goal" type="text" placeholder="例如：规律作息、每周运动 3 次"></label>
+                <label class="field full"><span>过敏史</span><input id="profileAllergies" name="allergies" type="text" placeholder="没有可填写“无”"></label>
+                <label class="field full"><span>既往病史</span><textarea id="profileHistory" name="history" rows="3" placeholder="记录需要持续关注的情况"></textarea></label>
+                <label class="field full"><span>家族病史</span><textarea id="profileFamilyHistory" name="familyHistory" rows="3" placeholder="例如：高血压、糖尿病等"></textarea></label>
+                <div class="form-actions full"><button class="primary-btn" type="submit">保存健康档案</button><button class="secondary-btn" type="reset">重置表单</button></div>
+              </form>
+            </article>
+            <aside class="profile-side">
+              <article class="panel identity-card">
+                <span class="large-avatar" id="profileAvatar">林</span>
+                <h2 id="profilePreviewName">林同学</h2>
+                <p id="profilePreviewMeta">20 岁 · 女</p>
+                <div class="identity-goal"><span>当前健康目标</span><strong id="profilePreviewGoal">规律作息</strong></div>
+                <div class="identity-stats"><div><strong id="profilePreviewBmi">--</strong><span>当前 BMI</span></div><div><strong id="profilePreviewRecords">0</strong><span>累计记录</span></div></div>
+              </article>
+              <article class="panel data-note">
+                <p class="card-kicker">LOCAL DATA / 本地数据</p><h3>数据保存在当前浏览器</h3>
+                <p>本原型使用 localStorage 保存健康档案与指标记录，刷新页面后数据仍会保留。</p>
+                <button class="danger-btn" id="resetDemoBtn" type="button">恢复示例数据</button>
+              </article>
+            </aside>
+          </div>
+        </section>
+
+        <section class="app-page" id="page-entry" hidden>
+          <div class="page-grid entry-grid">
+            <article class="panel form-panel">
+              <div class="panel-head"><div><p class="card-kicker">ENTRY / 录入</p><h2>新增健康指标</h2></div><span class="hint-badge">支持异常值校验</span></div>
+              <form id="recordForm" class="form-grid">
+                <label class="field"><span>记录日期</span><input id="recordDate" name="date" type="date" required></label>
+                <label class="field"><span>体重（kg）</span><input id="recordWeight" name="weight" type="number" min="20" max="200" step="0.1" required><small>BMI 将根据档案身高自动计算</small></label>
+                <label class="field"><span>收缩压（mmHg）</span><input id="recordSystolic" name="systolic" type="number" min="60" max="250" required></label>
+                <label class="field"><span>舒张压（mmHg）</span><input id="recordDiastolic" name="diastolic" type="number" min="40" max="160" required></label>
+                <label class="field"><span>空腹血糖（mmol/L）</span><input id="recordGlucose" name="glucose" type="number" min="1" max="30" step="0.1" required></label>
+                <label class="field"><span>静息心率（次/分）</span><input id="recordHeartRate" name="heartRate" type="number" min="30" max="220" required></label>
+                <label class="field"><span>睡眠时长（小时）</span><input id="recordSleep" name="sleep" type="number" min="0" max="16" step="0.1" required></label>
+                <label class="field"><span>运动时长（分钟）</span><input id="recordExercise" name="exercise" type="number" min="0" max="300" required></label>
+                <label class="field full"><span>备注</span><textarea id="recordNote" name="note" rows="3" placeholder="可记录当天的作息、饮食或身体感受"></textarea></label>
+                <div class="bmi-preview full"><span>本次 BMI 预览</span><strong id="bmiPreview">--</strong><small id="bmiPreviewState">填写体重后自动计算</small></div>
+                <div class="form-actions full"><button class="primary-btn" type="submit">保存记录并重新评估</button><button class="secondary-btn" type="button" id="fillDemoRecordBtn">填入示例数据</button></div>
+              </form>
+            </article>
+            <aside class="entry-side">
+              <article class="panel guide-card">
+                <p class="card-kicker">GUIDE / 录入提示</p><h3>更容易获得有效趋势</h3>
+                <ul class="guide-list">
+                  <li><span>01</span>尽量在相似条件下测量，例如晨起后、运动前。</li>
+                  <li><span>02</span>血压、血糖等指标建议记录单位与测量场景。</li>
+                  <li><span>03</span>单次异常不等于持续异常，请结合趋势判断。</li>
+                </ul>
+              </article>
+              <article class="panel record-count-card"><span>已保存记录</span><strong id="recordCountBig">0</strong><small>条</small></article>
+            </aside>
+          </div>
+          <article class="panel table-panel">
+            <div class="panel-head"><div><p class="card-kicker">HISTORY / 历史</p><h2>全部健康记录</h2></div><button class="secondary-btn" id="exportRecordsBtn" type="button">导出 CSV</button></div>
+            <div class="table-wrap"><table><thead><tr><th>日期</th><th>BMI</th><th>血压</th><th>血糖</th><th>心率</th><th>睡眠</th><th>运动</th><th>操作</th></tr></thead><tbody id="allRecordsBody"></tbody></table></div>
+          </article>
+        </section>
+
+        <section class="app-page" id="page-trends" hidden>
+          <article class="panel wide-chart-panel">
+            <div class="panel-head">
+              <div><p class="card-kicker">ANALYSIS / 趋势</p><h2>健康指标趋势</h2></div>
+              <div class="trend-controls">
+                <label>指标<select id="trendMetricSelect"><option value="bmi">BMI</option><option value="systolic">收缩压</option><option value="diastolic">舒张压</option><option value="glucose">空腹血糖</option><option value="heartRate">静息心率</option><option value="sleep">睡眠时长</option><option value="exercise">运动时长</option></select></label>
+                <label>范围<select id="trendRangeSelect"><option value="7">最近 7 次</option><option value="30">最近 30 次</option><option value="all">全部记录</option></select></label>
+              </div>
+            </div>
+            <div class="chart-wrap large" id="trendPageChart"></div>
+            <div class="trend-summary-grid" id="trendSummaryGrid"></div>
+          </article>
+          <article class="panel insight-panel"><div><p class="card-kicker">INSIGHT / 解读</p><h2>趋势解读</h2></div><div id="trendInsights" class="insight-list"></div></article>
+        </section>
+
+        <section class="app-page" id="page-assessment" hidden>
+          <div class="assessment-hero">
+            <article class="assessment-score-card"><div class="score-ring large" id="assessmentScoreRing"><div><strong id="assessmentScore">--</strong><span>综合评分</span></div></div><div><span class="score-grade" id="assessmentGrade">--</span><h2 id="assessmentRisk">等待数据</h2><p id="assessmentSummary">录入健康记录后生成评估。</p></div></article>
+            <article class="panel formula-card"><p class="card-kicker">MODEL / 评估模型</p><strong>阈值分级 × 权重</strong><p>综合评分 = 各指标分级分值 × 对应权重之和。每条结论均能追溯到指标区间。</p></article>
+          </div>
+          <div class="dashboard-grid assessment-grid">
+            <article class="panel weight-panel"><div class="panel-head"><div><p class="card-kicker">WEIGHTS / 权重</p><h2>指标权重</h2></div></div><div class="weight-bars" id="assessmentWeights"></div></article>
+            <article class="panel rule-panel"><div class="panel-head"><div><p class="card-kicker">RULE / 规则</p><h2>评估依据</h2></div></div><div class="rule-list" id="assessmentRules"></div></article>
+          </div>
+          <article class="panel metric-assessment-panel"><div class="panel-head"><div><p class="card-kicker">DETAIL / 明细</p><h2>单项指标解读</h2></div></div><div class="metric-assessment-list" id="metricAssessmentList"></div></article>
+        </section>
+
+        <section class="app-page" id="page-plan" hidden>
+          <div class="page-grid plan-page-grid">
+            <article class="panel plan-main">
+              <div class="panel-head"><div><p class="card-kicker">PLAN / 计划</p><h2>本周健康行动</h2></div><button class="primary-btn" id="generatePlanBtn" type="button">根据评估生成计划</button></div>
+              <div class="plan-hero"><div class="mini-ring large" id="planPageRing"><span>0%</span></div><div><strong id="planPageCount">0 / 0</strong><p id="planPageHint">完成每日任务，让评估结果转化为行动。</p></div></div>
+              <div class="task-list" id="planTaskList"></div>
+            </article>
+            <aside class="plan-side">
+              <article class="panel"><p class="card-kicker">TODAY / 今日</p><h3>今日建议</h3><div id="todayAdvice" class="advice-box">暂无建议。</div></article>
+              <article class="panel"><p class="card-kicker">STREAK / 连续</p><div class="streak-display"><strong id="planStreak">0</strong><span>天连续完成</span></div><p class="muted-copy">完成全部今日任务后，打卡会记入当天。</p></article>
+            </aside>
+          </div>
+        </section>
+
+        <section class="app-page" id="page-report" hidden>
+          <article class="report-sheet" id="reportSheet">
+            <header class="report-header"><div><p class="card-kicker">WEEKLY REPORT / 周期报告</p><h2>个人健康周报</h2><span id="reportPeriod">周期：--</span></div><div class="report-brand"><span>+</span><strong>学生健康管理系统</strong></div></header>
+            <div class="report-overview"><div class="report-score"><strong id="reportScore">--</strong><span>综合健康评分</span></div><div><span class="score-grade" id="reportGrade">--</span><h3 id="reportRisk">等待评估</h3><p id="reportSummary">暂无评估结论。</p></div></div>
+            <div class="report-metrics" id="reportMetrics"></div>
+            <div class="report-columns">
+              <section><h3>指标趋势</h3><div id="reportTrendText" class="report-copy"></div></section>
+              <section><h3>计划执行</h3><div id="reportPlanText" class="report-copy"></div></section>
+              <section><h3>下一步建议</h3><div id="reportAdviceText" class="report-copy"></div></section>
+            </div>
+            <footer class="report-footer"><span>生成日期：<b id="reportGeneratedDate">--</b></span><span>说明：本报告仅供健康管理参考，不构成医疗诊断。</span></footer>
+          </article>
+          <div class="report-actions"><button class="primary-btn" id="printReportBtn" type="button">打印 / 导出 PDF</button><button class="secondary-btn" id="downloadReportBtn" type="button">下载文本报告</button><button class="secondary-btn" id="downloadAllBtn" type="button">下载全部数据</button></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="confirmModal" hidden>
+    <div class="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <h2 id="confirmTitle">确认操作</h2><p id="confirmText">此操作无法撤销。</p>
+      <div class="modal-actions"><button class="secondary-btn" id="cancelConfirmBtn" type="button">取消</button><button class="danger-btn" id="acceptConfirmBtn" type="button">确认</button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

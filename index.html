@@ -1,0 +1,480 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="学生健康管理系统项目介绍：以可解释规则、趋势可视化和健康行动闭环，帮助学生读懂自己的健康数据。">
+  <meta name="theme-color" content="#02375b">
+  <title>学生健康管理系统｜开题项目展示</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#top" aria-label="返回首页">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>学生健康管理系统</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开导航">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a href="#background">背景</a>
+        <a href="#positioning">定位</a>
+        <a href="#solution">方案</a>
+        <a href="#technology">技术</a>
+        <a href="#outcomes">成果</a>
+        <a class="nav-cta" href="app.html">进入系统</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span>开题项目展示</span><span>软件工程课程小组</span></p>
+          <h1>学生健康<br><span>管理系统</span></h1>
+          <p class="hero-kicker">可解释 · 可追踪 · 能闭环</p>
+          <p class="hero-lede">把分散的体检、体测、手环和自测数据，变成看得懂、做得到的健康行动。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="app.html">进入系统<span aria-hidden="true">→</span></a>
+            <a class="button button-ghost" href="#background">了解研究背景</a>
+          </div>
+          <dl class="hero-stats" aria-label="项目规模">
+            <div><dt>6</dt><dd>功能模块</dd></div>
+            <div><dt>18</dt><dd>核心需求</dd></div>
+            <div><dt>14</dt><dd>周迭代</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual reveal" aria-label="学生使用健康管理应用的手绘插画" role="img">
+          <svg viewBox="0 0 560 620" xmlns="http://www.w3.org/2000/svg">
+            <g class="doodle" aria-hidden="true">
+              <circle cx="42" cy="52" r="8" fill="#29a8c6"/>
+              <circle cx="520" cy="72" r="9" fill="#ed5a54"/>
+              <circle cx="512" cy="250" r="7" fill="#f2a822"/>
+              <circle cx="40" cy="530" r="7" fill="#58b99d"/>
+              <path d="M44 500h18M53 491v18" fill="none" stroke="#29a8c6" stroke-width="5" stroke-linecap="round"/>
+            </g>
+
+            <g class="float-report float-report-left" transform="translate(18 66) rotate(-7 80 105)">
+              <rect x="0" y="0" width="160" height="205" rx="16" fill="#fff" stroke="#02375b" stroke-width="4"/>
+              <text x="24" y="38" class="svg-label">体检报告</text>
+              <path d="M24 132h96" fill="none" stroke="#ed5a54" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="105" cy="132" r="15" fill="#ed5a54"/>
+              <path d="M24 161h72" fill="none" stroke="#d4e4e9" stroke-width="4" stroke-linecap="round"/>
+            </g>
+
+            <g class="float-report float-report-right" transform="translate(386 76) rotate(7 80 105)">
+              <rect x="0" y="0" width="160" height="205" rx="16" fill="#fff" stroke="#02375b" stroke-width="4"/>
+              <text x="24" y="38" class="svg-label">体测成绩</text>
+              <path d="M24 132h96" fill="none" stroke="#58b99d" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="105" cy="132" r="15" fill="#58b99d"/>
+              <path d="M24 161h72" fill="none" stroke="#d4e4e9" stroke-width="4" stroke-linecap="round"/>
+            </g>
+
+            <g class="float-report float-report-bottom" transform="translate(356 414) rotate(-5 85 82)">
+              <rect x="0" y="0" width="176" height="166" rx="16" fill="#fff" stroke="#02375b" stroke-width="4"/>
+              <text x="24" y="38" class="svg-label">手环数据</text>
+              <path d="M24 101h108" fill="none" stroke="#f2a822" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="112" cy="101" r="17" fill="#f2a822"/>
+              <path d="M24 130h86" fill="none" stroke="#d4e4e9" stroke-width="4" stroke-linecap="round"/>
+            </g>
+
+            <g class="person" transform="translate(138 102)">
+              <path d="M114 402l-8 112" fill="none" stroke="#02375b" stroke-width="36" stroke-linecap="round"/>
+              <path d="M214 402l8 112" fill="none" stroke="#02375b" stroke-width="36" stroke-linecap="round"/>
+              <path d="M82 502h50" fill="none" stroke="#02375b" stroke-width="22" stroke-linecap="round"/>
+              <path d="M205 502h50" fill="none" stroke="#02375b" stroke-width="22" stroke-linecap="round"/>
+
+              <path d="M78 198 Q146 163 218 198 L239 404 Q151 437 61 404Z" fill="#017fbe"/>
+              <path d="M77 221L34 340" fill="none" stroke="#017fbe" stroke-width="36" stroke-linecap="round"/>
+              <path d="M219 221l43 119" fill="none" stroke="#017fbe" stroke-width="36" stroke-linecap="round"/>
+
+              <circle cx="147" cy="108" r="86" fill="#f7c39f"/>
+              <circle cx="60" cy="111" r="16" fill="#f7c39f"/>
+              <circle cx="234" cy="111" r="16" fill="#f7c39f"/>
+              <path d="M66 99C65 30 222 16 234 100C210 75 190 90 159 74C125 96 97 77 66 99Z" fill="#251a16"/>
+              <path d="M114 74l20 25 22-25 22 25 20-25" fill="none" stroke="#251a16" stroke-width="12" stroke-linejoin="round"/>
+
+              <circle cx="112" cy="128" r="6" fill="#251a16"/>
+              <circle cx="182" cy="128" r="6" fill="#251a16"/>
+              <circle cx="89" cy="153" r="13" fill="#f49a8b" opacity=".9"/>
+              <circle cx="205" cy="153" r="13" fill="#f49a8b" opacity=".9"/>
+              <path d="M131 159q16 17 34 0" fill="none" stroke="#3a2d28" stroke-width="5" stroke-linecap="round"/>
+
+              <rect x="98" y="229" width="101" height="165" rx="16" fill="#fff" stroke="#02375b" stroke-width="5"/>
+              <rect x="112" y="249" width="73" height="112" rx="7" fill="#e4f4f9"/>
+              <path d="M137 265c7-11 21-11 28 0 8-11 22-11 29 0 8 14-8 27-29 40-20-13-36-26-28-40Z" fill="#ed5a54" transform="translate(-10 0) scale(.85) translate(20 30)"/>
+              <text x="148" y="327" text-anchor="middle" class="svg-score">86</text>
+              <path d="M124 350l24-17 20 10 26-30" fill="none" stroke="#29a8c6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="76" cy="350" r="17" fill="#f7c39f"/>
+              <circle cx="221" cy="350" r="17" fill="#f7c39f"/>
+              <path d="M119 221q31 15 60 0" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+            </g>
+
+            <g aria-hidden="true">
+              <path d="M69 201c14-22 48-17 43 9-5 24-34 37-34 37s-28-17-29-39c-1-13 12-20 20-7Z" fill="#ed5a54" transform="translate(-20 42) scale(.7)"/>
+              <circle cx="54" cy="391" r="30" fill="#d9242b"/>
+              <path d="M54 363c3-13 17-19 25-15-5 10-12 16-25 15Z" fill="#488d38"/>
+              <path d="M54 363c0-10-1-18-5-24" fill="none" stroke="#3a2d28" stroke-width="5" stroke-linecap="round"/>
+              <path d="M491 381a42 42 0 1 0 24 72 36 36 0 1 1-24-72Z" fill="#f2a822"/>
+              <path d="M36 459h42l15-42 20 73 17-37h39" fill="none" stroke="#ed5a54" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+
+            <g class="svg-pills" aria-hidden="true">
+              <rect x="2" y="246" width="92" height="42" rx="21" fill="#02375b"/>
+              <text x="48" y="273" text-anchor="middle" class="svg-pill-text">分散</text>
+              <rect x="416" y="224" width="112" height="42" rx="21" fill="#02375b"/>
+              <text x="472" y="251" text-anchor="middle" class="svg-pill-text">难对比</text>
+              <rect x="344" y="574" width="212" height="42" rx="21" fill="#02375b"/>
+              <text x="450" y="601" text-anchor="middle" class="svg-pill-text">多源数据 → 一份档案</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hero-rail" aria-hidden="true">
+        <div class="container rail-inner">
+          <span>建档</span><i></i><span>录入</span><i></i><span>趋势</span><i></i><span>评估</span><i></i><span>计划</span><i></i><span>复盘</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Background -->
+    <section class="section section-background" id="background">
+      <div class="container">
+        <div class="section-heading split-heading reveal">
+          <div>
+            <p class="section-kicker">01 / 背景</p>
+            <h2>数据很多，<br><span class="marker">为什么还是看不懂？</span></h2>
+          </div>
+          <p class="section-intro">体检、体测、手环和自测数据散落在不同渠道。单次数值看不出趋势，也分不清偶然波动与持续异常。记录很多，真正可执行的行动却很少。</p>
+        </div>
+
+        <div class="pain-grid">
+          <article class="pain-item reveal">
+            <span class="pain-index coral">01</span>
+            <h3>数据分散</h3>
+            <p>来源多、口径乱，难以合并对比。</p>
+          </article>
+          <article class="pain-item reveal">
+            <span class="pain-index gold">02</span>
+            <h3>趋势难辨</h3>
+            <p>只有单次数值，看不出长期走向。</p>
+          </article>
+          <article class="pain-item reveal">
+            <span class="pain-index blue">03</span>
+            <h3>评估无依据</h3>
+            <p>正常、关注、预警区间缺少规则解释。</p>
+          </article>
+          <article class="pain-item reveal">
+            <span class="pain-index purple">04</span>
+            <h3>结果不可追溯</h3>
+            <p>结论对应不到具体指标与阈值。</p>
+          </article>
+          <article class="pain-item reveal">
+            <span class="pain-index mint">05</span>
+            <h3>闭环不完整</h3>
+            <p>记录、分析、计划与复盘彼此脱节。</p>
+          </article>
+        </div>
+
+        <div class="takeaway reveal">
+          <span>记录不是终点</span>
+          <strong>行动才是。</strong>
+          <span class="takeaway-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Positioning -->
+    <section class="section section-tint" id="positioning">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="section-kicker">02 / 研究定位</p>
+          <h2>现有平台“重上报”，<br><span class="marker">本课题补齐“个人闭环”</span></h2>
+        </div>
+
+        <div class="position-grid">
+          <article class="compare-card reveal">
+            <span class="tag tag-outline">国外</span>
+            <h3>标准成熟，但难直接适配</h3>
+            <p>校园电子健康档案、体质评估与可穿戴接入较成熟；但标准本土化不足、成本偏高，部分模型偏“黑盒”。</p>
+            <ul class="check-list">
+              <li class="yes">标准成熟</li>
+              <li class="no">解释性偏弱</li>
+            </ul>
+          </article>
+          <article class="compare-card reveal">
+            <span class="tag tag-outline gold-text">国内</span>
+            <h3>采集完善，但个人闭环不足</h3>
+            <p>体测、体检数据的采集与上报体系较完善；但多面向学校管理端，趋势分析浅、解释弱、行动计划断。</p>
+            <ul class="check-list">
+              <li class="yes">数据基础好</li>
+              <li class="no">个人使用弱</li>
+            </ul>
+          </article>
+          <article class="gap-card reveal">
+            <span class="tag tag-solid">研究缺口</span>
+            <h3>面向学生本人的<br>自助式 · 可解释 · 闭环化<br>健康管理工具</h3>
+            <p>不追求黑盒预测，把每条结论追溯到指标区间与权重参数。</p>
+            <div class="gap-focus">
+              <span>统一档案</span><span>规则可解释</span><span>计划与复盘</span>
+            </div>
+          </article>
+        </div>
+
+        <p class="position-statement reveal">本课题不做一个“更复杂的记录表”，而是把“看数据”推进到“做行动、再复盘”。</p>
+      </div>
+    </section>
+
+    <!-- Solution / interactive demo -->
+    <section class="section section-solution" id="solution">
+      <div class="container">
+        <div class="section-heading split-heading reveal">
+          <div>
+            <p class="section-kicker">03 / 系统方案</p>
+            <h2>一条主线，<br><span class="marker">打通健康管理闭环</span></h2>
+          </div>
+          <p class="section-intro">从建档到复盘，六个环节围绕同一个健康档案持续联动。点击下方模块，查看对应的系统界面示例。</p>
+        </div>
+
+        <div class="demo-shell reveal" id="demo">
+          <div class="demo-tabs" role="tablist" aria-label="系统功能模块">
+            <button class="demo-tab is-active" id="tab-profile" type="button" role="tab" aria-selected="true" aria-controls="panel-profile" data-panel="profile">
+              <span class="tab-no">01</span><span>健康建档</span>
+            </button>
+            <button class="demo-tab" id="tab-input" type="button" role="tab" aria-selected="false" aria-controls="panel-input" data-panel="input">
+              <span class="tab-no">02</span><span>多源录入</span>
+            </button>
+            <button class="demo-tab" id="tab-trend" type="button" role="tab" aria-selected="false" aria-controls="panel-trend" data-panel="trend">
+              <span class="tab-no">03</span><span>趋势分析</span>
+            </button>
+            <button class="demo-tab" id="tab-assess" type="button" role="tab" aria-selected="false" aria-controls="panel-assess" data-panel="assess">
+              <span class="tab-no">04</span><span>分级评估</span>
+            </button>
+            <button class="demo-tab" id="tab-plan" type="button" role="tab" aria-selected="false" aria-controls="panel-plan" data-panel="plan">
+              <span class="tab-no">05</span><span>计划打卡</span>
+            </button>
+            <button class="demo-tab" id="tab-report" type="button" role="tab" aria-selected="false" aria-controls="panel-report" data-panel="report">
+              <span class="tab-no">06</span><span>报告中心</span>
+            </button>
+          </div>
+
+          <div class="demo-stage">
+            <section class="demo-panel is-active" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile">
+              <div class="panel-copy">
+                <p class="panel-kicker">个人健康档案</p>
+                <h3>所有健康信息，<br>从一份完整档案开始。</h3>
+                <p>统一记录基本信息、既往病史、过敏史、家族病史与健康目标，并提示档案完善度。</p>
+                <div class="chip-row"><span>基本信息</span><span>病史</span><span>健康目标</span></div>
+              </div>
+              <div class="mock-card profile-card">
+                <div class="profile-head">
+                  <div class="avatar">林</div>
+                  <div><strong>林同学</strong><span>20 岁 · 女 · 健康目标：规律作息</span></div>
+                  <div class="completion-ring">86%</div>
+                </div>
+                <div class="profile-lines">
+                  <div><span>身高 / 体重</span><strong>165 cm / 53 kg</strong></div>
+                  <div><span>过敏史</span><strong>无</strong></div>
+                  <div><span>最近更新</span><strong>今天 09:20</strong></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="demo-panel" id="panel-input" role="tabpanel" aria-labelledby="tab-input" hidden>
+              <div class="panel-copy">
+                <p class="panel-kicker">多源数据录入</p>
+                <h3>手动记录、批量导入，<br>把碎片数据统一起来。</h3>
+                <p>支持体检报告、体测成绩、运动手环和生活方式问卷，并对明显异常值进行校验拦截。</p>
+                <div class="chip-row"><span>Excel 导入</span><span>问卷</span><span>异常值校验</span></div>
+              </div>
+              <div class="mock-card input-card">
+                <div class="source-grid">
+                  <div><span class="source-icon coral-bg">体</span><strong>体检数据</strong><small>已导入 12 项</small></div>
+                  <div><span class="source-icon blue-bg">测</span><strong>体测成绩</strong><small>已导入 8 项</small></div>
+                  <div><span class="source-icon gold-bg">环</span><strong>手环记录</strong><small>已连接设备</small></div>
+                  <div><span class="source-icon mint-bg">问</span><strong>生活问卷</strong><small>本周待填写</small></div>
+                </div>
+                <div class="validation-note"><span>!</span> 血压记录超出合理范围，请确认单位与数值。</div>
+              </div>
+            </section>
+
+            <section class="demo-panel" id="panel-trend" role="tabpanel" aria-labelledby="tab-trend" hidden>
+              <div class="panel-copy">
+                <p class="panel-kicker">趋势分析</p>
+                <h3>不只看一次测量，<br>更要看长期变化。</h3>
+                <p>按日、周、月查看趋势，叠加正常区间、目标线与同比环比，区分偶然波动和持续异常。</p>
+                <div class="chip-row"><span>日 / 周 / 月</span><span>目标线</span><span>正常区间</span></div>
+              </div>
+              <div class="mock-card chart-card">
+                <div class="chart-head"><div><span>静息心率</span><strong>72 <small>次/分</small></strong></div><span class="trend-pill">较上周 -3</span></div>
+                <svg class="mini-chart" viewBox="0 0 520 220" role="img" aria-label="近七周静息心率趋势图">
+                  <rect x="0" y="56" width="520" height="80" rx="18" fill="#e9f7f2"/>
+                  <line x1="0" y1="96" x2="520" y2="96" stroke="#58b99d" stroke-width="2" stroke-dasharray="8 7"/>
+                  <path d="M8 154 C58 148 91 141 134 132 S209 146 258 118 S333 111 383 92 S459 102 512 76" fill="none" stroke="#29a8c6" stroke-width="6" stroke-linecap="round"/>
+                  <g fill="#29a8c6" stroke="#fff" stroke-width="4">
+                    <circle cx="8" cy="154" r="7"/><circle cx="134" cy="132" r="7"/><circle cx="258" cy="118" r="7"/><circle cx="383" cy="92" r="7"/><circle cx="512" cy="76" r="7"/>
+                  </g>
+                </svg>
+                <div class="chart-axis"><span>第 1 周</span><span>第 4 周</span><span>第 7 周</span></div>
+              </div>
+            </section>
+
+            <section class="demo-panel" id="panel-assess" role="tabpanel" aria-labelledby="tab-assess" hidden>
+              <div class="panel-copy">
+                <p class="panel-kicker">分级评估</p>
+                <h3>每一条结论，<br>都能追溯到具体规则。</h3>
+                <p>采用阈值分级与加权评分计算综合健康得分，并解释异常指标、风险等级和改善方向。</p>
+                <div class="chip-row"><span>阈值分级</span><span>加权评分</span><span>异常解释</span></div>
+              </div>
+              <div class="mock-card assessment-card">
+                <div class="score-area"><div class="score-ring"><strong>86</strong><span>健康指数</span></div><div><span class="risk-pill">低风险</span><p>整体状态良好。睡眠时长略低于个人目标，建议保持规律作息。</p></div></div>
+                <div class="weight-list">
+                  <div><span>BMI</span><i style="--w:25%;--c:#29a8c6"></i><b>25%</b></div>
+                  <div><span>血压</span><i style="--w:25%;--c:#017fbe"></i><b>25%</b></div>
+                  <div><span>血糖</span><i style="--w:20%;--c:#58b99d"></i><b>20%</b></div>
+                  <div><span>心率</span><i style="--w:15%;--c:#f2a822"></i><b>15%</b></div>
+                  <div><span>睡眠</span><i style="--w:15%;--c:#ed5a54"></i><b>15%</b></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="demo-panel" id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
+              <div class="panel-copy">
+                <p class="panel-kicker">计划与打卡</p>
+                <h3>让评估结果，<br>变成每天能完成的小事。</h3>
+                <p>依据评估结果生成个性化健康计划，拆解每日任务，记录打卡并统计执行率。</p>
+                <div class="chip-row"><span>计划模板</span><span>每日任务</span><span>执行率</span></div>
+              </div>
+              <div class="mock-card plan-card">
+                <div class="plan-head"><div><span>本周健康计划</span><strong>4 / 5 已完成</strong></div><span class="trend-pill">80%</span></div>
+                <div class="task done"><span class="check">✓</span><div><strong>23:30 前入睡</strong><small>连续完成 3 天</small></div><b>+10</b></div>
+                <div class="task done"><span class="check">✓</span><div><strong>快走 30 分钟</strong><small>今天已完成</small></div><b>+10</b></div>
+                <div class="task"><span class="check">○</span><div><strong>记录晚餐与饮水量</strong><small>今日待完成</small></div><b>+5</b></div>
+              </div>
+            </section>
+
+            <section class="demo-panel" id="panel-report" role="tabpanel" aria-labelledby="tab-report" hidden>
+              <div class="panel-copy">
+                <p class="panel-kicker">周期报告</p>
+                <h3>把一段时间的努力，<br>沉淀成可回看的总结。</h3>
+                <p>自动汇总周期数据，生成周报、月报和健康档案导出，形成“记录—评估—行动—复盘”的完整闭环。</p>
+                <div class="chip-row"><span>周报</span><span>月报</span><span>档案导出</span></div>
+              </div>
+              <div class="mock-card report-card">
+                <div class="report-paper">
+                  <div class="report-title"><span>2026 年第 49 周</span><strong>健康周报</strong></div>
+                  <div class="report-metrics"><div><b>86</b><span>健康指数</span></div><div><b>80%</b><span>计划执行率</span></div><div><b>+4</b><span>较上周</span></div></div>
+                  <div class="report-note">本周趋势平稳，睡眠规律性有所提升；建议下周继续保持运动频率。</div>
+                </div>
+                <button class="button button-primary small" type="button">导出报告</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technology -->
+    <section class="section section-tint" id="technology">
+      <div class="container">
+        <div class="section-heading split-heading reveal">
+          <div>
+            <p class="section-kicker">04 / 技术路线</p>
+            <h2>成熟技术，<br><span class="marker">分阶段迭代落地</span></h2>
+          </div>
+          <p class="section-intro">采用 B/S 架构与成熟开源技术，在 14 周内聚焦核心可用闭环，兼顾课程深度与可完成性。</p>
+        </div>
+
+        <div class="tech-grid">
+          <div class="architecture reveal" aria-label="系统三层架构">
+            <div class="arch-layer">
+              <span class="arch-label blue-bg">展示层</span>
+              <div><strong>Vue + ECharts</strong><small>页面交互 · 表单校验 · 趋势可视化</small></div>
+            </div>
+            <span class="arch-arrow" aria-hidden="true">↓</span>
+            <div class="arch-layer">
+              <span class="arch-label mint-bg">业务层</span>
+              <div><strong>SpringBoot</strong><small>权限 · 数据校验 · 规则评估 · 计划报告</small></div>
+            </div>
+            <span class="arch-arrow" aria-hidden="true">↓</span>
+            <div class="arch-layer">
+              <span class="arch-label gold-bg">数据层</span>
+              <div><strong>MySQL</strong><small>健康档案 · 指标记录 · 评估结果 · 打卡日志</small></div>
+            </div>
+          </div>
+
+          <div class="timeline reveal" aria-label="14 周开发计划">
+            <div class="timeline-line" aria-hidden="true"></div>
+            <article class="timeline-item">
+              <span class="timeline-dot cyan"></span>
+              <div><b>W1–2</b><h3>需求与原型</h3><p>文献研读 · 用例 · E-R · 页面原型</p></div>
+            </article>
+            <article class="timeline-item">
+              <span class="timeline-dot blue"></span>
+              <div><b>W3–8</b><h3>基础与核心</h3><p>建档录入 · 趋势可视化 · 评估规则</p></div>
+            </article>
+            <article class="timeline-item">
+              <span class="timeline-dot mint"></span>
+              <div><b>W9–12</b><h3>闭环与测试</h3><p>计划打卡 · 周月报 · 测试与调优</p></div>
+            </article>
+            <article class="timeline-item">
+              <span class="timeline-dot coral"></span>
+              <div><b>W13–14</b><h3>文档与答辩</h3><p>工程文档 · 演示视频 · 答辩材料</p></div>
+            </article>
+          </div>
+        </div>
+
+        <div class="feasibility-grid">
+          <div class="feasibility reveal"><span>✓</span><div><strong>技术可行</strong><small>成熟开源技术</small></div></div>
+          <div class="feasibility reveal"><span>✓</span><div><strong>成本可控</strong><small>本地即可部署</small></div></div>
+          <div class="feasibility reveal"><span>✓</span><div><strong>操作简单</strong><small>浏览器直接使用</small></div></div>
+          <div class="feasibility reveal"><span>✓</span><div><strong>边界清晰</strong><small>仅作健康参考</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Outcomes -->
+    <section class="section section-outcomes" id="outcomes">
+      <div class="container outcomes-grid">
+        <div class="outcomes-copy reveal">
+          <p class="section-kicker">05 / 预期成果</p>
+          <h2>交付一个<br><span class="marker">能用、能讲、能复现</span><br>的课程成果</h2>
+          <p>项目规模：6 个功能模块、18 条核心需求、2 类用户角色、14 周迭代。</p>
+          <a class="button button-primary" href="#top">回到顶部<span aria-hidden="true">↑</span></a>
+        </div>
+
+        <div class="outcomes-list">
+          <article class="outcome-item reveal"><span class="outcome-no">1</span><div><h3>可运行原型</h3><p>健康建档、多源录入、趋势分析、评估分级、计划打卡与报告中心。</p></div></article>
+          <article class="outcome-item reveal"><span class="outcome-no">2</span><div><h3>完整工程文档</h3><p>需求规格、E-R 图、概要 / 详细设计，以及功能测试用例集合。</p></div></article>
+          <article class="outcome-item reveal"><span class="outcome-no">3</span><div><h3>过程与演示材料</h3><p>开题 / 中期材料、演示视频、答辩 PPT 与源代码。</p></div></article>
+          <article class="outcome-item reveal"><span class="outcome-no">4</span><div><h3>方法验证结论</h3><p>验证“可解释规则 + 闭环管理”在轻量自助工具中的可行性。</p></div></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>学生健康管理系统</strong>
+        <p>让健康数据看得懂，让改善行动接得上。</p>
+      </div>
+      <div class="footer-meta">
+        <span>软件工程课程小组 · 2026</span>
+        <span>健康参考工具，不构成医疗诊断</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+
